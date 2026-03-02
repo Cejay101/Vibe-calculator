@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scientific Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="calculator-container">
+        <div class="calculator">
+            <div class="display-container">
+                <input type="text" id="display" class="display" readonly value="0">
+            </div>
+            
+            <div class="buttons-grid">
+                <!-- Mode Toggle -->
+                <button class="btn btn-mode" id="modeToggle">Basic</button>
+                <button class="btn btn-clear" onclick="clearDisplay()">AC</button>
+                <button class="btn btn-operator" onclick="appendOperator('/')">÷</button>
+                <button class="btn btn-operator" onclick="appendOperator('*')">×</button>
+                
+                <!-- Row 1 -->
+                <button class="btn btn-number" onclick="appendNumber('7')">7</button>
+                <button class="btn btn-number" onclick="appendNumber('8')">8</button>
+                <button class="btn btn-number" onclick="appendNumber('9')">9</button>
+                <button class="btn btn-operator" onclick="appendOperator('-')">−</button>
+                
+                <!-- Row 2 -->
+                <button class="btn btn-number" onclick="appendNumber('4')">4</button>
+                <button class="btn btn-number" onclick="appendNumber('5')">5</button>
+                <button class="btn btn-number" onclick="appendNumber('6')">6</button>
+                <button class="btn btn-operator" onclick="appendOperator('+')">+</button>
+                
+                <!-- Row 3 -->
+                <button class="btn btn-number" onclick="appendNumber('1')">1</button>
+                <button class="btn btn-number" onclick="appendNumber('2')">2</button>
+                <button class="btn btn-number" onclick="appendNumber('3')">3</button>
+                <button class="btn btn-equals" onclick="calculate()" style="grid-row: span 2;">=</button>
+                
+                <!-- Row 4 -->
+                <button class="btn btn-number" onclick="appendNumber('0')" style="grid-column: span 2;">0</button>
+                <button class="btn btn-number" onclick="appendNumber('.')">.</button>
+                
+                <!-- Scientific Functions (Hidden by default) -->
+                <div id="scientificFunctions" class="scientific-functions">
+                    <button class="btn btn-scientific" onclick="appendFunction('Math.sin')">sin</button>
+                    <button class="btn btn-scientific" onclick="appendFunction('Math.cos')">cos</button>
+                    <button class="btn btn-scientific" onclick="appendFunction('Math.tan')">tan</button>
+                    <button class="btn btn-scientific" onclick="appendFunction('Math.log10')">log</button>
+                    <button class="btn btn-scientific" onclick="appendFunction('Math.log')">ln</button>
+                    <button class="btn btn-scientific" onclick="appendFunction('Math.sqrt')">√</button>
+                    <button class="btn btn-scientific" onclick="appendFunction('Math.exp')">e^</button>
+                    <button class="btn btn-scientific" onclick="toggleSign()">+/−</button>
+                    <button class="btn btn-scientific" onclick="appendNumber('1/')" id="reciprocal">1/x</button>
+                    <button class="btn btn-scientific" onclick="appendOperator('%')">%</button>
+                    <button class="btn btn-scientific" onclick="appendOperator('**')">x^y</button>
+                    <button class="btn btn-scientific" onclick="appendConstant('pi')">π</button>
+                    <button class="btn btn-scientific" onclick="appendConstant('e')">e</button>
+                    <button class="btn btn-scientific" onclick="factorial()">x!</button>
+                    <button class="btn btn-scientific" onclick="toggleRadian()">Rad</button>
+                    <button class="btn btn-scientific" onclick="deleteLastChar()">⌫</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
